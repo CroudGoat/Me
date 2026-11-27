@@ -503,7 +503,6 @@ export const HalftoneGoatCanvas: React.FC<HalftoneGoatCanvasProps> = ({
         getTransform(field),
         panelEl,
         width || window.innerWidth,
-        height || window.innerHeight,
       );
       morphBuffersRef.current = buffers;
       uploadMorphToGpu(buffers);

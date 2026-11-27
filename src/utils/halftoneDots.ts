@@ -656,7 +656,6 @@ export function buildSectionMorphTargets(
   transform: GoatTransform,
   panelEl: HTMLElement,
   viewportW: number,
-  viewportH: number,
 ): MorphBuffers {
   const count = field.count;
   const targetData = new Float32Array(count * 4);
@@ -775,30 +774,19 @@ export function buildSectionMorphTargets(
   const maxDist = Math.max(1, Math.hypot(field.cropW * 0.5 * scaleX, field.cropH * 0.5 * scaleY));
   const scaleFactor = Math.max(0.65, viewportW / 1440);
 
-  // Use ~55% of goat dots (at least targets.length) to form crisp lines/typography;
-  // excess dots scatter and fade cleanly mid-flight.
-  const keepCount = Math.min(count, Math.max(targets.length, Math.floor(count * 0.55)));
-  const keepStride = count / keepCount;
-
-  // Pick evenly distributed indices from the goat and sort spatially so streams flow cleanly
-  const keptIndices = new Int32Array(keepCount);
-  const isKept = new Uint8Array(count);
-  for (let k = 0; k < keepCount; k++) {
-    const idx = Math.min(count - 1, Math.floor(k * keepStride));
-    keptIndices[k] = idx;
-    isKept[idx] = 1;
-  }
-
-  keptIndices.sort((a, b) => {
+  // Every goat dot transfers: assign all of them target slots so none scatter off and fade.
+  const order = new Int32Array(count);
+  for (let i = 0; i < count; i++) order[i] = i;
+  order.sort((a, b) => {
     const ay = field.staticData[a * 4 + 1] * 0.75 + field.staticData[a * 4] * 0.25;
     const by = field.staticData[b * 4 + 1] * 0.75 + field.staticData[b * 4] * 0.25;
     return ay - by;
   });
 
   // Targets are already scanned top-to-bottom, left-to-right!
-  for (let k = 0; k < keepCount; k++) {
-    const i = keptIndices[k];
-    const tIdx = Math.min(targets.length - 1, Math.floor((k / keepCount) * targets.length));
+  for (let k = 0; k < count; k++) {
+    const i = order[k];
+    const tIdx = Math.min(targets.length - 1, Math.floor((k / count) * targets.length));
     const tgt = targets[tIdx];
     const tp = i * 4;
     const jx = (hash01(i, 11) - 0.5) * 0.8;
@@ -832,14 +820,6 @@ export function buildSectionMorphTargets(
     const radialNorm = Math.min(1, dist / maxDist);
     burstData[sp + 2] = Math.min(1, radialNorm * 0.55 + h3 * 0.45);
     burstData[sp + 3] = h3;
-
-    if (!isKept[i]) {
-      // Excess particles scatter outward slightly beyond panel and vanish mid-flight
-      targetData[sp] = Math.max(0, Math.min(viewportW, gx + burstData[sp] * 1.1));
-      targetData[sp + 1] = Math.max(0, Math.min(viewportH, gy + burstData[sp + 1] * 1.1));
-      targetData[sp + 2] = 0;
-      targetData[sp + 3] = 0.7;
-    }
   }
 
   return { targetData, burstData };
