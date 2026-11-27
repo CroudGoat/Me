@@ -78,12 +78,17 @@ export const InPlacePanel: React.FC<InPlacePanelProps> = ({
 
         {section === 'profile' && (
           <div className="space-y-8">
-            <h2
-              data-morph-text="true"
-              className="font-mincho text-3xl md:text-5xl font-normal tracking-tight text-white"
-            >
-              CloudGoat
-            </h2>
+            <div className="space-y-4">
+              <h2
+                data-morph-text="true"
+                className="font-mincho text-3xl md:text-5xl font-normal tracking-tight text-white"
+              >
+                CloudGoat
+              </h2>
+              <p data-morph-text="true" className="text-sm leading-relaxed text-white/85">
+                LLMに興味がある学生開発者です。主にモデルマージやTraining-Freeな性能向上手法などに関心があります。少ない計算資源で最大級の成果を出すことを目指しています。
+              </p>
+            </div>
 
             <div>
               <div data-morph-line="true" className="h-[1px] w-full bg-white/20" />
