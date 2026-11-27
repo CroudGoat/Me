@@ -60,8 +60,9 @@ void main() {
     float delay = a_burst.z * 0.20;
     float t = clamp((u_morph - delay) / 0.80, 0.0, 1.0);
     float ease = t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
-    float arcT = pow(t, 0.62);
-    float burstEnv = pow(max(0.0, sin(3.14159265 * arcT)), 1.35);
+    // Symmetric arc: 0 at both ends with zero slope, so dots decelerate into their
+    // destination instead of being flung together on the last frames.
+    float burstEnv = pow(max(0.0, sin(3.14159265 * t)), 1.35);
 
     centerPx = mix(startPos, a_target.xy, ease) + a_burst.xy * burstEnv;
 
