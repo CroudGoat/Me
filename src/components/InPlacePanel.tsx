@@ -54,12 +54,6 @@ export const InPlacePanel: React.FC<InPlacePanelProps> = ({
       }
     >
       <div className="space-y-6">
-        {section === 'works' && (
-          <p data-morph-text="true" className="font-mono-tech text-xs text-white/60">
-            Model Merge · Open Source · Weights
-          </p>
-        )}
-
         {section === 'profile' && (
           <div className="space-y-8">
             <div className="space-y-4">
