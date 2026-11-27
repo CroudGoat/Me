@@ -91,7 +91,6 @@ export const InPlacePanel: React.FC<InPlacePanelProps> = ({
             </div>
 
             <div>
-              <div data-morph-line="true" className="h-[1px] w-full bg-white/20" />
               <dl>
                 {PROFILE_META.map((item) => (
                   <div key={item.label}>
@@ -153,7 +152,6 @@ export const InPlacePanel: React.FC<InPlacePanelProps> = ({
                   </dd>
                 </div>
               </dl>
-              <div data-morph-line="true" className="h-[1px] w-full bg-white/20" />
             </div>
           </div>
         )}
