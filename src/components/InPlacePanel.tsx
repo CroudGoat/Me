@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export type ActiveSection = 'profile' | 'works' | null;
 
@@ -54,25 +54,11 @@ export const InPlacePanel: React.FC<InPlacePanelProps> = ({
       }
     >
       <div className="space-y-6">
-        {/* Top bar */}
-        <div>
-          <div className="flex items-center justify-between gap-4 pb-3">
-            {section === 'works' && (
-              <p data-morph-text="true" className="font-mono-tech text-xs text-white/60">
-                Model Merge · Open Source · Weights
-              </p>
-            )}
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={`Close ${section}`}
-              data-morph-box="true"
-              className="ml-auto min-h-[40px] min-w-[40px] inline-flex items-center justify-center border border-white/20 text-white hover:bg-white hover:text-[#141414] transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
+        {section === 'works' && (
+          <p data-morph-text="true" className="font-mono-tech text-xs text-white/60">
+            Model Merge · Open Source · Weights
+          </p>
+        )}
 
         {section === 'profile' && (
           <div className="space-y-8">
