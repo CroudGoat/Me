@@ -33,9 +33,6 @@ export const InPlacePanel: React.FC<InPlacePanelProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
 
-  const headerKicker =
-    section === 'profile' ? 'Profile' : 'Model Merge · Open Source · Weights';
-
   return (
     <section
       ref={panelRef}
@@ -57,23 +54,24 @@ export const InPlacePanel: React.FC<InPlacePanelProps> = ({
       }
     >
       <div className="space-y-6">
-        {/* Top bar with hairline */}
+        {/* Top bar */}
         <div>
           <div className="flex items-center justify-between gap-4 pb-3">
-            <p data-morph-text="true" className="font-mono-tech text-xs text-white/60">
-              {headerKicker}
-            </p>
+            {section === 'works' && (
+              <p data-morph-text="true" className="font-mono-tech text-xs text-white/60">
+                Model Merge · Open Source · Weights
+              </p>
+            )}
             <button
               type="button"
               onClick={onClose}
               aria-label={`Close ${section}`}
               data-morph-box="true"
-              className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center border border-white/20 text-white hover:bg-white hover:text-[#141414] transition-colors cursor-pointer"
+              className="ml-auto min-h-[40px] min-w-[40px] inline-flex items-center justify-center border border-white/20 text-white hover:bg-white hover:text-[#141414] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
-          <div data-morph-line="true" className="h-[1px] w-full bg-white/20" />
         </div>
 
         {section === 'profile' && (
@@ -105,7 +103,6 @@ export const InPlacePanel: React.FC<InPlacePanelProps> = ({
                         {item.value}
                       </dd>
                     </div>
-                    <div data-morph-line="true" className="h-[1px] w-full bg-white/15" />
                   </div>
                 ))}
                 <div className="py-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8 text-sm">
