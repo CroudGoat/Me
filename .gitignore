@@ -5,5 +5,4 @@ coverage/
 .DS_Store
 *.log
 .env*
-.npm-cache/
-.pnpm-store/
+!.env.example
