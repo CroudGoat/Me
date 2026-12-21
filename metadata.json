@@ -1,0 +1,6 @@
+{
+  "name": "CloudGoat",
+  "description": "Portfolio of CloudGoat — a student LLM developer based in Japan focused on efficient architectures, small language models, and model merging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

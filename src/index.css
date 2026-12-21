@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-goat-green: #19694c;
+  --font-swiss: "Helvetica Neue", Helvetica, "Arimo", "Liberation Sans", "Noto Sans JP", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #19694c;
+  --fg-primary: #ffffff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  background-color: #19694c;
+  color: #ffffff;
+  font-family: "Helvetica Neue", Helvetica, "Arimo", "Liberation Sans", "Noto Sans JP", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
