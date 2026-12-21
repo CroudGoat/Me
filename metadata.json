@@ -1,6 +1,11 @@
 {
+<<<<<<< HEAD
   "name": "CloudGoat",
   "description": "Portfolio of CloudGoat — a student LLM developer based in Japan focused on efficient architectures, small language models, and model merging.",
+=======
+  "name": "CLOUDGOAT",
+  "description": "Monochrome halftone creative studio and visual portfolio by CLOUDGOAT.",
+>>>>>>> e2db478eed40eb3453cc7dffc3495080021e796a
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
