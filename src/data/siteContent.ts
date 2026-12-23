@@ -1,11 +1,12 @@
 export type RouteView = 'works' | 'profile' | 'social';
-export type WorkId = 'baphomet' | 'goatmerge';
+export type WorkId = 'baphomet' | 'goatmerge' | 'intelligence-archive';
 
 export interface WorkDetail {
   id: WorkId;
   title: string;
   summary: string[];
-  githubUrl: string;
+  githubUrl?: string;
+  externalUrl?: string;
 }
 
 export const WORKS: WorkDetail[] = [
@@ -26,6 +27,12 @@ export const WORKS: WorkDetail[] = [
       'Streams one delta at a time with Chunk Merge support, keeping peak RAM far below mergekit GTA while retaining numerical parity.',
     ],
     githubUrl: 'https://github.com/CroudGoat/GoatMerge',
+  },
+  {
+    id: 'intelligence-archive',
+    title: 'intelligence-archive',
+    summary: [],
+    externalUrl: 'https://intelligence-archive.cld.f5.si',
   },
 ];
 

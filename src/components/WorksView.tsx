@@ -42,16 +42,18 @@ export const WorksView: React.FC<WorksViewProps> = ({
             ))}
           </div>
 
-          <div className="mt-7 pt-5 border-t border-white/15">
-            <a
-              href={selectedWork.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center text-[15px] text-white/85 font-normal leading-none tracking-[-0.015em] transition-opacity duration-150 hover:opacity-65 hover:underline underline-offset-4 whitespace-nowrap shrink-0 focus:outline-none focus-visible:underline"
-            >
-              GitHub ↗
-            </a>
-          </div>
+          {(selectedWork.githubUrl || selectedWork.externalUrl) && (
+            <div className="mt-7 pt-5 border-t border-white/15">
+              <a
+                href={selectedWork.githubUrl ?? selectedWork.externalUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center text-[15px] text-white/85 font-normal leading-none tracking-[-0.015em] transition-opacity duration-150 hover:opacity-65 hover:underline underline-offset-4 whitespace-nowrap shrink-0 focus:outline-none focus-visible:underline"
+              >
+                {selectedWork.githubUrl ? 'GitHub ↗' : 'Open ↗'}
+              </a>
+            </div>
+          )}
         </div>
       </main>
     );
@@ -70,21 +72,38 @@ export const WorksView: React.FC<WorksViewProps> = ({
         </button>
 
         <div className="mt-6 border-t border-white/15 divide-y divide-white/15">
-          {WORKS.map((work) => (
-            <button
-              key={work.id}
-              type="button"
-              onClick={() => onSelectWork(work.id)}
-              className="w-full py-4 flex items-baseline justify-between gap-4 text-left text-white font-normal leading-[1.2] tracking-[-0.02em] cursor-pointer transition-opacity duration-150 hover:opacity-65 focus:outline-none focus-visible:underline underline-offset-4"
-            >
-              <span className="text-[clamp(17px,1.4vw,21px)] whitespace-nowrap shrink-0">
-                {work.title}
-              </span>
-              <span className="text-[14px] text-white/50 shrink-0" aria-hidden="true">
-                →
-              </span>
-            </button>
-          ))}
+          {WORKS.map((work) =>
+            work.externalUrl ? (
+              <a
+                key={work.id}
+                href={work.externalUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full py-4 flex items-baseline justify-between gap-4 text-left text-white font-normal leading-[1.2] tracking-[-0.02em] cursor-pointer transition-opacity duration-150 hover:opacity-65 focus:outline-none focus-visible:underline underline-offset-4"
+              >
+                <span className="text-[clamp(17px,1.4vw,21px)] whitespace-nowrap shrink-0">
+                  {work.title}
+                </span>
+                <span className="text-[14px] text-white/50 shrink-0" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ) : (
+              <button
+                key={work.id}
+                type="button"
+                onClick={() => onSelectWork(work.id)}
+                className="w-full py-4 flex items-baseline justify-between gap-4 text-left text-white font-normal leading-[1.2] tracking-[-0.02em] cursor-pointer transition-opacity duration-150 hover:opacity-65 focus:outline-none focus-visible:underline underline-offset-4"
+              >
+                <span className="text-[clamp(17px,1.4vw,21px)] whitespace-nowrap shrink-0">
+                  {work.title}
+                </span>
+                <span className="text-[14px] text-white/50 shrink-0" aria-hidden="true">
+                  →
+                </span>
+              </button>
+            ),
+          )}
         </div>
       </div>
     </main>
