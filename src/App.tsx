@@ -5,7 +5,6 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { BottomNav } from './components/BottomNav';
-import { HomeView } from './components/HomeView';
 import { ProfileView } from './components/ProfileView';
 import { SocialView } from './components/SocialView';
 import { WorksView } from './components/WorksView';
@@ -16,13 +15,12 @@ function parseHash(): { view: RouteView; workId: WorkId | null } {
   if (raw === 'works') return { view: 'works', workId: null };
   if (raw === 'works/baphomet') return { view: 'works', workId: 'baphomet' };
   if (raw === 'works/goatmerge') return { view: 'works', workId: 'goatmerge' };
-  if (raw === 'profile') return { view: 'profile', workId: null };
   if (raw === 'social') return { view: 'social', workId: null };
-  return { view: 'home', workId: null };
+  return { view: 'profile', workId: null };
 }
 
 function buildHash(view: RouteView, workId: WorkId | null): string {
-  if (view === 'home') return '#';
+  if (view === 'profile') return '#profile';
   if (view === 'works' && workId) return `#works/${workId}`;
   return `#${view}`;
 }
@@ -49,8 +47,8 @@ export default function App() {
       if (event.key !== 'Escape') return;
       if (route.view === 'works' && route.workId) {
         navigate('works', null);
-      } else if (route.view !== 'home') {
-        navigate('home');
+      } else if (route.view !== 'profile') {
+        navigate('profile');
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -58,22 +56,20 @@ export default function App() {
   }, [navigate, route]);
 
   return (
-    <div className="min-h-screen w-full bg-[#19694c] text-white relative overflow-hidden">
-      {route.view === 'home' && <HomeView />}
-
+    <div className="min-h-screen w-full bg-[#111111] text-white relative overflow-x-hidden">
       {route.view === 'works' && (
         <WorksView
           selectedWorkId={route.workId}
           onSelectWork={(workId) => navigate('works', workId)}
-          onGoHome={() => navigate('home')}
+          onGoProfile={() => navigate('profile')}
         />
       )}
 
-      {route.view === 'profile' && (
-        <ProfileView onGoHome={() => navigate('home')} />
-      )}
+      {route.view === 'profile' && <ProfileView />}
 
-      {route.view === 'social' && <SocialView onGoHome={() => navigate('home')} />}
+      {route.view === 'social' && (
+        <SocialView onGoProfile={() => navigate('profile')} />
+      )}
 
       <BottomNav activeView={route.view} onNavigate={(view) => navigate(view)} />
     </div>

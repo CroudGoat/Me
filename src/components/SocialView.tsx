@@ -2,7 +2,7 @@ import React from 'react';
 import { SOCIAL_LINKS, type SocialId } from '../data/siteContent';
 
 interface SocialViewProps {
-  onGoHome: () => void;
+  onGoProfile: () => void;
 }
 
 const SocialIcon: React.FC<{ id: SocialId; className?: string }> = ({ id, className }) => {
@@ -44,36 +44,38 @@ const SocialIcon: React.FC<{ id: SocialId; className?: string }> = ({ id, classN
   );
 };
 
-export const SocialView: React.FC<SocialViewProps> = ({ onGoHome }) => {
+export const SocialView: React.FC<SocialViewProps> = ({ onGoProfile }) => {
   return (
-    <main className="min-h-screen w-full relative overflow-hidden">
-      <div className="px-8 pt-24 md:p-0">
+    <main className="min-h-screen w-full flex justify-center px-6 pt-[max(64px,14.2vh)] pb-32 md:pb-36">
+      <div className="w-full max-w-[300px] md:max-w-[clamp(290px,22.5vw,340px)] text-white">
         <button
           type="button"
-          onClick={onGoHome}
-          aria-label="Return to home"
-          className="text-white font-normal leading-none tracking-[-0.015em] cursor-pointer transition-opacity duration-150 hover:opacity-85 focus:outline-none focus-visible:underline underline-offset-8 text-[clamp(3.2rem,6.146vw,8.5rem)] md:fixed md:left-[20.73vw] md:top-1/2 md:-translate-y-1/2"
+          onClick={onGoProfile}
+          aria-label="Return to profile"
+          className="block text-left text-white font-normal leading-[1.08] tracking-[-0.045em] cursor-pointer transition-opacity duration-150 hover:opacity-80 focus:outline-none focus-visible:underline underline-offset-4 text-[clamp(2rem,2.72vw,2.6rem)]"
         >
           Social
         </button>
 
-        <div className="mt-14 flex flex-col gap-6 md:mt-0 md:fixed md:left-[46.09vw] md:top-1/2 md:-translate-y-1/2 md:gap-[4.2vh]">
+        <div className="mt-6 border-t border-white/15 divide-y divide-white/15">
           {SOCIAL_LINKS.map((link) => (
             <a
               key={link.id}
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-3.5 md:gap-[1.1vw] text-white font-normal leading-none tracking-[-0.015em] whitespace-nowrap cursor-pointer transition-opacity duration-150 hover:opacity-70 focus:outline-none focus-visible:underline underline-offset-4"
+              className="group w-full py-4 flex items-center justify-between gap-3 text-white font-normal leading-none tracking-[-0.02em] whitespace-nowrap cursor-pointer transition-opacity duration-150 hover:opacity-65 focus:outline-none focus-visible:underline underline-offset-4"
             >
-              <SocialIcon
-                id={link.id}
-                className="w-[22px] h-[22px] md:w-[clamp(20px,1.5vw,32px)] md:h-[clamp(20px,1.5vw,32px)] shrink-0 text-white"
-              />
-              <span className="text-[18px] md:text-[clamp(18px,1.45vw,30px)]">
-                {link.name}
+              <span className="inline-flex items-center gap-3 min-w-0">
+                <SocialIcon
+                  id={link.id}
+                  className="w-[18px] h-[18px] shrink-0 text-white"
+                />
+                <span className="text-[clamp(16px,1.28vw,19px)]">
+                  {link.name}
+                </span>
               </span>
-              <span className="text-[15px] md:text-[clamp(14px,1.05vw,22px)] text-white/65">
+              <span className="text-[14px] text-white/55 shrink-0">
                 {link.handle}
               </span>
             </a>

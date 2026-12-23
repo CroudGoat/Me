@@ -1,4 +1,4 @@
-export type RouteView = 'home' | 'works' | 'profile' | 'social';
+export type RouteView = 'works' | 'profile' | 'social';
 export type WorkId = 'baphomet' | 'goatmerge';
 
 export interface WorkDetail {
